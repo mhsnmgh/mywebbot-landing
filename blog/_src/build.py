@@ -188,12 +188,13 @@ HEAD = """<!DOCTYPE html>
 <header><div class="w"><div class="bar">
   <a class="logo" href="/"><span class="dot"></span>مای‌وب‌بات</a>
   <nav><a class="on" href="/blog/">وبلاگ</a><a href="/#why">مشکل</a><a href="/#bots">بات‌ها</a><a href="/#how">راه‌اندازی</a><a href="/#price">قیمت</a><a href="/#faq">سؤالات</a></nav>
-  <a class="btn" href="{tg}" target="_blank" rel="noopener">شروع در تلگرام</a>
+  <a class="btn" href="{tg}" data-start>۷ روز رایگان</a>
 </div></div></header>
 """
 
 FOOT = """
 <div class="w"><footer><span>© مای‌وب‌بات</span><span>mywebbot.ir</span></footer></div>
+<script src="/assets/start.js" defer></script>
 </body>
 </html>
 """
@@ -246,9 +247,10 @@ def build_post(p, posts):
             cta_links = links
         else:
             cta_paras.append(val)
-    btns = "".join(
-        f'<a class="btn{" light" if i else ""}" href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(t)}{" ←" if i == 0 else ""}</a>'
-        for i, (t, u) in enumerate(cta_links))
+    # the link line in the Markdown is kept as a no-JS fallback target; on the page
+    # a single button opens the Telegram/Bale picker (/assets/start.js)
+    fallback = cta_links[0][1] if cta_links else TG
+    btns = f'<a class="btn" href="{html.escape(fallback)}" data-start>شروع ۷ روز رایگان ←</a>'
     cta_html = (f'<div class="end"><h2>{inline(cta["title"])}</h2>'
                 + "".join(f"<p>{inline(x)}</p>" for x in cta_paras)
                 + f'<div class="ctas">{btns}</div></div>')
