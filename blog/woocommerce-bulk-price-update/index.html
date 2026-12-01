@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search+location.hash)}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه | وبلاگ مای‌وب‌بات</title>
+<meta name="description" content="چطور قیمت ده‌ها یا صدها محصول ووکامرس رو یک‌جا عوض کنیم؟ روش‌های پیشخوان وردپرس، فایل CSV و تغییر گروهی قیمت با اکسل یا یک پیام در تلگرام و بله.">
+<link rel="canonical" href="https://mywebbot.ir/blog/woocommerce-bulk-price-update/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#eef3ec">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="مای‌وب‌بات">
+<meta property="og:title" content="تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه | وبلاگ مای‌وب‌بات">
+<meta property="og:description" content="چطور قیمت ده‌ها یا صدها محصول ووکامرس رو یک‌جا عوض کنیم؟ روش‌های پیشخوان وردپرس، فایل CSV و تغییر گروهی قیمت با اکسل یا یک پیام در تلگرام و بله.">
+<meta property="og:url" content="https://mywebbot.ir/blog/woocommerce-bulk-price-update/">
+<meta property="og:image" content="https://mywebbot.ir/blog/images/woocommerce-bulk-price-update.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234fbf6d'/%3E%3C/svg%3E">
+<link rel="preload" href="/blog/assets/fonts/kamand-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/blog/assets/blog.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه", "description": "چطور قیمت ده‌ها یا صدها محصول ووکامرس رو یک‌جا عوض کنیم؟ روش‌های پیشخوان وردپرس، فایل CSV و تغییر گروهی قیمت با اکسل یا یک پیام در تلگرام و بله.", "image": "https://mywebbot.ir/blog/images/woocommerce-bulk-price-update.jpg", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "fa-IR", "mainEntityOfPage": "https://mywebbot.ir/blog/woocommerce-bulk-price-update/", "keywords": "تغییر گروهی قیمت ووکامرس", "author": {"@type": "Organization", "name": "مای‌وب‌بات", "url": "https://mywebbot.ir/"}, "publisher": {"@type": "Organization", "name": "مای‌وب‌بات", "url": "https://mywebbot.ir/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مای‌وب‌بات", "item": "https://mywebbot.ir/"}, {"@type": "ListItem", "position": 2, "name": "وبلاگ", "item": "https://mywebbot.ir/blog/"}, {"@type": "ListItem", "position": 3, "name": "تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه", "item": "https://mywebbot.ir/blog/woocommerce-bulk-price-update/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "تغییر گروهی قیمت با فروشیار روی کدوم سایت‌ها کار می‌کنه؟", "acceptedAnswer": {"@type": "Answer", "text": "روی سایت‌های وردپرسی که افزونه‌ی ووکامرس دارن. ربات با کلید API ووکامرس که خودت می‌سازی به سایت وصل می‌شه و هر وقت بخوای می‌تونی اون کلید رو باطل کنی."}}, {"@type": "Question", "name": "برای تغییر قیمت حتماً باید فایل اکسل بسازم؟", "acceptedAnswer": {"@type": "Answer", "text": "نه. اگه لیستت بلنده، اکسل راحت‌تره؛ ولی برای چندتا محصول کافیه یه پیام بفرستی که اسم محصولات و قیمت جدیدشون توشه."}}, {"@type": "Question", "name": "می‌تونم از بله هم قیمت‌ها رو عوض کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "آره. فروشیار هم توی تلگرام کار می‌کنه هم توی بله، و همه‌ی امکاناتش، از جمله تغییر گروهی قیمت، توی هر دو در دسترسه."}}, {"@type": "Question", "name": "هزینه‌ی فروشیار چقدره؟", "acceptedAnswer": {"@type": "Answer", "text": "اشتراک فروشیار ماهی ۸ میلیون تومنه و قبل از خرید می‌تونی ۷ روز رایگان همه‌ی امکاناتش رو امتحان کنی."}}]}]</script>
+</head>
+<body>
+
+<header><div class="w"><div class="bar">
+  <a class="logo" href="/"><span class="dot"></span>مای‌وب‌بات</a>
+  <nav><a class="on" href="/blog/">وبلاگ</a><a href="/#why">مشکل</a><a href="/#bots">بات‌ها</a><a href="/#how">راه‌اندازی</a><a href="/#price">قیمت</a><a href="/#faq">سؤالات</a></nav>
+  <a class="btn" href="https://t.me/mywebsiteirbot" target="_blank" rel="noopener">شروع در تلگرام</a>
+</div></div></header>
+
+<main class="w">
+  <div class="crumb"><a href="/">مای‌وب‌بات</a> / <a href="/blog/">وبلاگ</a></div>
+  <div class="ahead">
+    <span class="lab">فروشیار</span>
+    <h1>تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه</h1>
+    <div class="meta"><span>۱۰ آذر ۱۴۰۵</span><span>۵ دقیقه مطالعه</span></div>
+  </div>
+  <div class="cover"><picture><source srcset="/blog/images/woocommerce-bulk-price-update.webp" type="image/webp"><img src="/blog/images/woocommerce-bulk-price-update.jpg" width="1200" height="630" alt="تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه"></picture></div>
+  <article class="glass prose">
+<p>اگه فروشگاه ووکامرسی داری، احتمالاً این صحنه برات آشناست: صبح تأمین‌کننده یه لیست قیمت جدید می‌فرسته، تو هم می‌دونی تا وقتی سایت به‌روز نشه یا داری ضرر می‌کنی یا مشتری با قیمت قدیمی سفارش می‌ده. بعد لپ‌تاپ رو باز می‌کنی، وارد پیشخوان وردپرس می‌شی و یکی‌یکی محصول‌ها رو باز می‌کنی، قیمت رو عوض می‌کنی، ذخیره می‌کنی و می‌ری سراغ بعدی. برای ده تا محصول قابل تحمله؛ برای دویست تا محصول، یه روز کاری کامل از دست رفته.</p>
+<p>توی این مقاله می‌گیم تغییر گروهی قیمت در ووکامرس چه راه‌هایی داره، هر کدوم کجا به کار میاد و کجا اذیتت می‌کنه، و چطور می‌شه همین کار رو از توی گوشی و با یه پیام انجام داد.</p>
+<h2>چرا تغییر قیمت این‌قدر وقت‌گیره؟</h2>
+<p>مشکل اصلی تعداد کلیک‌هاست. توی پیشخوان ووکامرس، برای عوض کردن قیمت یه محصول باید صفحه‌ی محصول رو باز کنی، صبر کنی ویرایشگر بالا بیاد، بری پایین تا بخش «اطلاعات محصول»، قیمت رو بنویسی و دکمه‌ی به‌روزرسانی رو بزنی. هر محصول شاید یکی دو دقیقه طول بکشه، ولی وقتی ضربدر صد بشه، حسابش با خودته.</p>
+<p>نکته‌ی دوم اینه که بازار ما ثابت نیست. خیلی از فروشگاه‌ها هر هفته، بعضی‌ها حتی هر روز، باید قیمت‌ها رو تنظیم کنن. یعنی این کار یه بار انجام نمی‌شه که تموم بشه؛ مدام تکرار می‌شه. همین تکرار باعث می‌شه قیمت‌ها کم‌کم از واقعیت عقب بیفتن، چون هیچ‌کس حوصله نداره هر روز یه ساعت توی پیشخوان بگرده.</p>
+<h2>روش‌های رایج تغییر گروهی قیمت در ووکامرس</h2>
+<h3>۱. ویرایش گروهی خود پیشخوان</h3>
+<p>ووکامرس توی لیست محصولات یه گزینه‌ی «ویرایش گروهی» داره. چندتا محصول رو تیک می‌زنی و می‌تونی قیمتشون رو یه مقدار ثابت یا یه درصد مشخص بالا و پایین ببری. این روش برای وقتی خوبه که همه‌ی محصولات یه دسته باید مثلاً ده درصد گرون بشن.</p>
+<p>ولی واقعیت اینه که معمولاً قیمت جدید هر محصول با بقیه فرق داره. لیست تأمین‌کننده که می‌رسه، یکی بیست درصد بالا رفته، یکی ثابت مونده و یکی حتی ارزون‌تر شده. اینجا ویرایش گروهی پیشخوان کمکی نمی‌کنه و برمی‌گردی سر همون کار تک‌تک.</p>
+<h3>۲. خروجی و ورودی فایل CSV</h3>
+<p>راه دوم اینه که از محصولات خروجی CSV بگیری، قیمت‌ها رو توی اکسل عوض کنی و دوباره فایل رو درون‌ریزی کنی. این روش قدرتمنده، ولی دقت زیادی می‌خواد. اگه ستون‌ها جابه‌جا بشن، شناسه‌ی محصول‌ها به هم بریزه یا اکسل اعداد فارسی و جداکننده‌ی هزارگان رو عجیب ذخیره کنه، ممکنه نتیجه با چیزی که انتظار داشتی فرق کنه. تازه این کار هم فقط پشت کامپیوتر شدنیه.</p>
+<h3>۳. افزونه‌های ویرایش گروهی</h3>
+<p>افزونه‌هایی هستن که محصولات رو توی یه جدول شبیه اکسل نشونت می‌دن و می‌تونی همون‌جا قیمت‌ها رو عوض کنی. این‌ها کار رو راحت‌تر می‌کنن، ولی هر افزونه‌ی جدید یعنی بار بیشتر روی سایت، به‌روزرسانی‌های بیشتر و احتمال تداخل با بقیه‌ی افزونه‌ها. و باز هم برای کار کردن باید وارد پیشخوان بشی.</p>
+<h2>تغییر گروهی قیمت با فروشیار، از توی تلگرام و بله</h2>
+<p>فروشیار یه ربات مدیریت فروشگاه ووکامرسه که توی تلگرام و بله کار می‌کنه. یه بار سایتت رو بهش وصل می‌کنی و از اون به بعد خیلی از کارهای روزمره‌ی فروشگاه رو با چندتا پیام انجام می‌دی. تغییر گروهی قیمت یکی از همین کارهاست و دو تا راه داره.</p>
+<h3>راه اول: فایل اکسل</h3>
+<p>لیست محصولات و قیمت‌های جدید رو توی یه فایل اکسل آماده می‌کنی و برای ربات می‌فرستی. فروشیار قیمت‌ها رو روی محصولات سایتت اعمال می‌کنه. دیگه لازم نیست نگران درون‌ریزی CSV توی پیشخوان باشی یا لپ‌تاپ رو روشن کنی؛ فایل رو از همون گوشی می‌فرستی.</p>
+<p>این راه برای وقتیه که لیست قیمت بلنده، مثلاً تأمین‌کننده یه فایل کامل فرستاده یا خودت قیمت‌ها رو توی یه شیت نگه می‌داری.</p>
+<h3>راه دوم: یه پیام ساده</h3>
+<p>گاهی فقط باید قیمت چندتا محصول رو عوض کنی و حوصله‌ی ساختن فایل نداری. اینجا کافیه یه پیام برای ربات بنویسی که اسم محصولات و قیمت جدیدشون توشه، همون‌طوری که برای همکارت می‌نوشتی. فروشیار پیام رو می‌خونه و قیمت‌ها رو روی محصولات سایت به‌روز می‌کنه.</p>
+<p>مثلاً وقتی توی مغازه‌ای یا توی ترافیکی و قیمت سه چهار تا کالا عوض شده، با یه پیام کار تمومه و لازم نیست صبر کنی برسی پشت کامپیوتر.</p>
+<h2>چند نکته قبل از تغییر گروهی قیمت</h2>
+<p>هر روشی که انتخاب کنی، این چند تا نکته جلوی دردسر رو می‌گیره:</p>
+<ul><li><strong>اسم محصولات رو یکدست نگه دار.</strong> وقتی اسم‌ها توی سایت مرتب و واضح باشن، چه با اکسل کار کنی چه با پیام، پیدا کردن محصول درست راحت‌تره.</li><li><strong>قبل از تغییرات بزرگ یه نسخه از قیمت‌های فعلی نگه دار.</strong> یه خروجی ساده از قیمت‌ها کافیه تا اگه چیزی اشتباه شد، بدونی قبلاً چی بوده.</li><li><strong>بعد از تغییر، چندتا محصول رو توی سایت چک کن.</strong> مخصوصاً محصولاتی که پرفروش‌ترن.</li><li><strong>تخفیف‌ها رو هم در نظر بگیر.</strong> اگه بعد از گرون شدن قیمت‌ها می‌خوای برای مشتری‌های قدیمی امتیازی بذاری، می‌تونی توی فروشیار یه کد تخفیف بسازی و براشون بفرستی.</li></ul>
+<h2>فقط قیمت نیست</h2>
+<p>وقتی کارهای فروشگاه به گوشی منتقل بشه، تغییر قیمت معمولاً اولین چیزیه که حسش می‌کنی، ولی تنها کار نیست. با فروشیار می‌تونی محصول جدید با عکس اضافه کنی یا محصول قبلی رو ویرایش کنی، تعداد زیادی محصول رو یک‌جا با اکسل وارد سایت کنی، توضیحات محصول و کلمه کلیدی و متای سئو رو با هوش مصنوعی بنویسی، کد تخفیف بسازی و عکس‌ها رو به WebP تبدیل کنی تا سایت سبک‌تر بشه. همه‌ی این‌ها بدون باز کردن پیشخوان وردپرس.</p>
+  </article>
+  <section class="faqw"><h2>سؤالات متداول</h2>
+<details class="glass"><summary>تغییر گروهی قیمت با فروشیار روی کدوم سایت‌ها کار می‌کنه؟</summary><p>روی سایت‌های وردپرسی که افزونه‌ی ووکامرس دارن. ربات با کلید API ووکامرس که خودت می‌سازی به سایت وصل می‌شه و هر وقت بخوای می‌تونی اون کلید رو باطل کنی.</p></details>
+<details class="glass"><summary>برای تغییر قیمت حتماً باید فایل اکسل بسازم؟</summary><p>نه. اگه لیستت بلنده، اکسل راحت‌تره؛ ولی برای چندتا محصول کافیه یه پیام بفرستی که اسم محصولات و قیمت جدیدشون توشه.</p></details>
+<details class="glass"><summary>می‌تونم از بله هم قیمت‌ها رو عوض کنم؟</summary><p>آره. فروشیار هم توی تلگرام کار می‌کنه هم توی بله، و همه‌ی امکاناتش، از جمله تغییر گروهی قیمت، توی هر دو در دسترسه.</p></details>
+<details class="glass"><summary>هزینه‌ی فروشیار چقدره؟</summary><p>اشتراک فروشیار ماهی ۸ میلیون تومنه و قبل از خرید می‌تونی ۷ روز رایگان همه‌ی امکاناتش رو امتحان کنی.</p></details>
+</section>
+  <div class="end"><h2>۷ روز رایگان امتحانش کن</h2><p>دفعه‌ی بعد که لیست قیمت جدید رسید، لازم نیست یه روز کامل پشت لپ‌تاپ بشینی. فروشیار رو ۷ روز رایگان توی تلگرام یا بله امتحان کن، سایتت رو وصل کن و اولین تغییر گروهی قیمت رو با یه فایل یا یه پیام انجام بده.</p><div class="ctas"><a class="btn" href="https://t.me/mywebsiteirbot" target="_blank" rel="noopener">شروع ۷ روز رایگان در تلگرام ←</a><a class="btn light" href="https://ble.ir/mywebbot" target="_blank" rel="noopener">شروع در بله</a></div></div>
+  <section class="rel"><h2>بیشتر بخون</h2><div class="posts"><a class="post" href="/blog/manage-woocommerce-on-mobile/">
+  <picture><source srcset="/blog/images/manage-woocommerce-on-mobile.webp" type="image/webp"><img src="/blog/images/manage-woocommerce-on-mobile.jpg" width="1200" height="630" alt="مدیریت ووکامرس با موبایل؛ فروشگاهت رو از توی جیبت اداره کن" loading="lazy"></picture>
+  <div class="in"><h3>مدیریت ووکامرس با موبایل؛ فروشگاهت رو از توی جیبت اداره کن</h3><p>راه‌های مدیریت فروشگاه ووکامرس با گوشی: پیشخوان وردپرس در مرورگر موبایل، اپلیکیشن‌ها، و مدیریت محصولات با ربات فروشیار در تلگرام و بله.</p>
+  <div class="meta"><span>۱۰ آذر ۱۴۰۵</span><span>۵ دقیقه مطالعه</span></div>
+  <span class="more">خوندن مقاله ←</span></div>
+</a><a class="post" href="/blog/bale-bot-for-online-store/">
+  <picture><source srcset="/blog/images/bale-bot-for-online-store.webp" type="image/webp"><img src="/blog/images/bale-bot-for-online-store.jpg" width="1200" height="630" alt="ربات بله برای فروشگاه اینترنتی؛ مدیریت ووکامرس بدون فیلترشکن" loading="lazy"></picture>
+  <div class="in"><h3>ربات بله برای فروشگاه اینترنتی؛ مدیریت ووکامرس بدون فیلترشکن</h3><p>ربات بله چه کمکی به فروشگاه اینترنتی می‌کنه؟ آشنایی با کاربرد ربات‌های بله و مدیریت فروشگاه ووکامرس از داخل بله با فروشیار.</p>
+  <div class="meta"><span>۱۰ آذر ۱۴۰۵</span><span>۴ دقیقه مطالعه</span></div>
+  <span class="more">خوندن مقاله ←</span></div>
+</a></div></section>
+</main>
+
+<div class="w"><footer><span>© مای‌وب‌بات</span><span>mywebbot.ir</span></footer></div>
+</body>
+</html>
