@@ -16,14 +16,14 @@
     '.sp-box p{font-size:14.5px;color:#64716a;line-height:1.9;margin:0 0 20px}' +
     '.sp-b{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px;color:#fff;text-decoration:none;text-align:right;transition:transform .2s,box-shadow .2s;margin-bottom:10px}' +
     '.sp-b:hover{transform:translateY(-2px)}' +
-    '.sp-b .ic{flex:0 0 46px;height:46px;border-radius:15px;background:rgba(255,255,255,.22);display:grid;place-items:center}' +
-    '.sp-b .ic svg{width:26px;height:26px}' +
+    '.sp-b .ic{flex:0 0 48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}' +
+    '.sp-b .ic svg{width:30px;height:30px}' +
     '.sp-b b{display:block;font-size:17px;font-weight:900;line-height:1.4}' +
     '.sp-b small{display:block;font-size:12.5px;opacity:.85;line-height:1.5}' +
     '.sp-b .ar{margin-inline-start:auto;font-size:20px;opacity:.9}' +
     '.sp-tg{background:linear-gradient(135deg,#37b6f2,#229ed9);box-shadow:0 12px 28px rgba(34,158,217,.38);animation:sp-glow 2.6s ease-in-out infinite}' +
     '.sp-tg::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sp-shine 2.6s ease-in-out infinite}' +
-    '.sp-bale{background:linear-gradient(135deg,#2fd0a4,#12a985);box-shadow:0 8px 20px rgba(18,169,133,.22)}' +
+    '.sp-bale{background:linear-gradient(135deg,#4fdcb0,#3f9a98 55%,#33407e);box-shadow:0 8px 20px rgba(51,64,126,.22)}' +
     '.sp-note{font-size:12.5px;color:#64716a;margin-top:8px}' +
     '@keyframes sp-shine{0%,55%{left:-70%}100%{left:130%}}' +
     '@keyframes sp-glow{0%,100%{box-shadow:0 12px 28px rgba(34,158,217,.38),0 0 0 0 rgba(55,182,242,.0)}50%{box-shadow:0 12px 28px rgba(34,158,217,.38),0 0 0 6px rgba(55,182,242,.18)}}' +
@@ -31,8 +31,9 @@
     '@keyframes sp-up{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}' +
     '@media(prefers-reduced-motion:reduce){.sp-tg,.sp-tg::after,.sp-ov.on,.sp-box{animation:none}}';
 
-  var tgIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
-  var baleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C7 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5.2 20.4c-.1.5.4.8.8.6l3.6-1.9c.8.2 1.6.3 2.4.3 5 0 9-3.6 9-8s-4-8.4-9-8.4z"/><path fill="none" stroke="#12a985" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 11.3l2.4 2.3 4.6-4.6"/></svg>';
+  var tgIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2aabee"/><path fill="#fff" d="M17.6 7.2l-2.1 10.1c-.15.7-.58.88-1.17.55l-3.25-2.4-1.57 1.51c-.17.17-.32.32-.65.32l.23-3.3 6.02-5.44c.26-.23-.06-.36-.4-.13l-7.44 4.69-3.2-1c-.7-.22-.71-.7.15-1.03l12.5-4.82c.58-.21 1.09.14.88 1.0z"/></svg>';
+  // Bale logo, redrawn as clean vector from the official mark (bubble + check, mint-to-navy gradient)
+  var baleIcon = '<svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="spbg" gradientUnits="userSpaceOnUse" x1="370" y1="30" x2="30" y2="370"><stop offset="0" stop-color="#56e6b4"/><stop offset=".45" stop-color="#3f9a98"/><stop offset="1" stop-color="#2f3577"/></linearGradient></defs><path fill="url(#spbg)" d="M24 5 L86 40 A195 195 0 1 1 6 212 L4 26 Q4 0 24 5Z"/><path fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round" d="M112 192 L172 250 L290 132"/></svg>';
 
   var ov, lastFocus;
   function build() {
