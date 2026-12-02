@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q -U piper-tts edge-tts transformers scipy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: python3 channel/voice-samples/make.py
       - if: always()
         run: |
