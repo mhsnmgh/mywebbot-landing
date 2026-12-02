@@ -14,11 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install edge-tts==7.0.2 && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: python3 channel/tts.py
-      - name: Commit voice files
+      - run: pip install -U edge-tts
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: python3 channel/tts.py 2>&1 | tee channel/tts-log.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Commit voice files (and the log, even on failure)
+        if: always()
         run: |
           git config user.name "mywebbot-channel"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add channel/episodes
+          git add channel/episodes channel/tts-log.txt
           git diff --cached --quiet || (git commit -m "channel: generate voiceover" && git pull --rebase -q && git push)
