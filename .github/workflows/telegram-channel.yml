@@ -1,0 +1,45 @@
+name: Telegram channel
+
+on:
+  schedule:
+    - cron: '30 15 * * *'   # every day 15:30 UTC = 19:00 Tehran
+  push:
+    branches: [main]
+    paths: ['channel/publish-now.txt']   # edit this file on main to publish the next post right away
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Publish this post id now (empty = next in queue)'
+        required: false
+      dry_run:
+        description: 'Dry run (send nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-channel
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish next post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
+          BALE_CHANNEL: ${{ secrets.BALE_CHANNEL }}
+          POST_ID: ${{ inputs.post_id }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 channel/publish.py
+      - name: Record what was published
+        run: |
+          git config user.name "mywebbot-channel"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add channel/published.json
+          git diff --cached --quiet || (git commit -m "channel: record published post" && git push)
