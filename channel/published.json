@@ -8,5 +8,10 @@
     "id": "ep00-intro",
     "at": "2026-12-02T15:50:34Z",
     "telegram_message_id": 4
+  },
+  {
+    "id": "ep02-bulk-price",
+    "at": "2026-12-02T16:40:03Z",
+    "telegram_message_id": 9
   }
 ]
