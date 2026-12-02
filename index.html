@@ -198,25 +198,74 @@ nav a{display:inline-block}
 .stage .mascot svg,.bots .stage .mascot svg{width:140px;height:140px}
 .stage .spark{top:64px;left:18px}
 @media(max-width:760px){.stage .mascot svg,.bots .stage .mascot svg{width:130px;height:130px}.stage .mascot{inset:88px 20px 46px}}
+
+/* nav: always visible; on mobile it becomes a scrollable tab row */
+nav a.on{color:var(--ink);font-weight:700}
+@media(max-width:760px){
+ .bar{flex-wrap:wrap;row-gap:8px}
+ nav{display:flex!important;order:3;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px;border-top:1px solid rgba(20,35,26,.07)}
+ nav::-webkit-scrollbar{display:none}
+ nav a{margin:0!important;flex:0 0 auto;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 13px;font-size:13.5px;line-height:1.7;color:var(--ink)}
+ nav a.on{background:var(--dark);color:#fff}
+}
+section[id],#video{scroll-margin-top:90px}
+@media(max-width:760px){section[id]{scroll-margin-top:120px}}
+
+/* rotating pain points */
+.pain{background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:20px;padding:12px 18px 12px;margin:18px 0 20px;box-shadow:0 10px 30px rgba(20,50,30,.06);max-width:520px;position:relative;border-inline-start:4px solid #ff7a8a}
+.pain-q{display:block;font-size:12.5px;font-weight:700;color:#d4472c;margin-bottom:2px}
+.pain-box{position:relative;height:3.7em;overflow:hidden;font-size:18px;line-height:1.85;font-weight:700}
+.pain-box p{position:absolute;inset:0;margin:0!important;max-width:none!important;color:var(--ink)!important;font-size:inherit!important;opacity:0;transform:translateY(70%);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pain-box p.on{opacity:1;transform:none}
+.pain-box p.out{opacity:0;transform:translateY(-70%)}
+.pain-box i{font-style:normal;margin-inline-end:8px}
+.h1-pre{font-size:15px;color:var(--mut);font-weight:700;margin-bottom:-14px}
+@media(prefers-reduced-motion:reduce){.pain-box p{transform:none!important;transition:opacity .4s}}
+@media(max-width:760px){.pain{margin:14px 16px 18px;text-align:right}.dlist{display:none!important}.pain-box{font-size:16px;height:3.8em}}
+
+/* explainer video */
+.vsec{padding-top:40px}
+.vwrap,.dwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.vtxt .sub,.dtxt .sub{margin-bottom:26px}
+.phone{position:relative;width:min(320px,100%);margin:auto;aspect-ratio:9/16;border-radius:40px;background:#163222;padding:9px;box-shadow:0 40px 80px rgba(20,50,30,.22),inset 0 0 0 2px #2c4a38}
+.phone video{display:block;width:100%;height:100%;border-radius:32px;object-fit:cover;background:#eef3ec}
+.playb{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;border:0;background:rgba(22,50,34,.85);color:#bff0c6;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(191,240,198,.35);transition:.2s;padding-left:4px}
+.playb:hover{transform:scale(1.06)}
+.vplay.on .playb{display:none}
+.dlist{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.dlist li{background:#fff;border-radius:12px;padding:5px 12px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+@media(max-width:860px){.vwrap,.dwrap{grid-template-columns:1fr;gap:34px;text-align:center}.vtxt .sub,.dtxt .sub{margin-inline:auto}.vtxt h2,.dtxt h2{margin-inline:auto}.dlist{justify-content:center}.vtxt .ctas{justify-content:center}}
 </style>
 </head>
 <body>
 
 <header><div class="w"><div class="bar">
   <a class="logo" href="#"><span class="dot"></span>مای‌وب‌بات</a>
-  <nav><a href="/blog/">وبلاگ</a><a href="#why">مشکل</a><a href="#bots">بات‌ها</a><a href="#how">راه‌اندازی</a><a href="#price">قیمت</a><a href="#faq">سؤالات</a></nav>
+  <nav aria-label="منوی اصلی"><a href="/features/">ویژگی‌ها</a><a href="#demo">دمو</a><a href="/blog/">مقالات</a><a href="#bots">بات‌ها</a><a href="#price">قیمت</a><a href="#faq">سؤالات</a></nav>
   <a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>۷ روز رایگان</a>
 </div></div></header>
 
 <div class="w hero">
   <div>
     <span class="pill"><i></i>جدید: فروشیار حالا در بله هم فعاله<span class="sep">•</span>۷ روز رایگان</span>
+    <div class="pain" id="pain"><span class="pain-q">آشنا نیست؟</span><div class="pain-box"><p class="on"><i aria-hidden="true">😩</i>برای اضافه کردن یه محصول ساده، باید از ده‌تا تب پیشخوان وردپرس رد شی؟</p><p><i aria-hidden="true">📉</i>قیمت‌ها عوض شده و باید تک‌تک محصولات رو دستی ویرایش کنی؟</p><p><i aria-hidden="true">⏳</i>برای عوض کردن یه عکس یا قیمت، باید به طراح سایت پیام بدی و منتظر بمونی؟</p><p><i aria-hidden="true">📦</i>ده‌ها محصول جدید داری و وارد کردن تک‌تکشون چند ساعت وقت می‌گیره؟</p><p><i aria-hidden="true">✍️</i>توضیح محصول و سئو همیشه می‌مونه برای «بعداً»؟</p><p><i aria-hidden="true">🐢</i>عکس‌های چند مگابایتی، سایتت رو کُند کردن؟</p><p><i aria-hidden="true">💻</i>بیرون از خونه‌ای و برای یه تغییر کوچیک لپ‌تاپ همراهت نیست؟</p></div></div>
+    <div class="h1-pre">راه‌حلش ساده‌ست 👇</div>
     <h1>سایتت رو با <span>یه پیام</span><br>مدیریت کن.</h1>
     <p>یه تیم کوچیک از بات‌های بامزه که کارهای سخت فروشگاه ووکامرسی‌ات رو از داخل تلگرام و بله برات انجام می‌دن.</p>
     <div class="ctas"><a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>۷ روز رایگان امتحانش کن ←</a><a class="btn light" href="#price">قیمت و امکانات</a></div>
   </div>
   <div class="stack" id="stack"></div>
 </div>
+
+<section id="video" class="vsec"><div class="w vwrap">
+  <div class="vtxt">
+    <span class="lab">فروشیار در یک دقیقه</span>
+    <h2>ببین فروشیار چطوری کار می‌کنه.</h2>
+    <p class="sub">یه ویدیوی کوتاه از همه‌ی کارهایی که فروشیار از داخل تلگرام و بله برای فروشگاه ووکامرسی‌ات انجام می‌ده: از افزودن محصول با یه پیام تا تغییر گروهی قیمت، توضیح و سئو با هوش مصنوعی و کد تخفیف.</p>
+    <div class="ctas"><a class="btn" href="#demo">خودت امتحانش کن ←</a><a class="btn light" href="/features/">همه‌ی ویژگی‌ها</a></div>
+  </div>
+  <div class="phone vplay"><video src="/assets/video/00-intro.mp4" poster="/assets/video/00-intro.webp" preload="none" playsinline controls width="540" height="960" aria-label="ویدیوی معرفی فروشیار"></video><button type="button" class="playb" aria-label="پخش ویدیو"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
+</div></section>
 
 <section id="why"><div class="w">
   <span class="lab">مشکل کجاست</span>
@@ -227,6 +276,17 @@ nav a{display:inline-block}
     <div class="glass"><div class="n">۳</div><h3>قیمت‌های جامونده</h3><p>بازار هر روز عوض می‌شه و به‌روز کردن تک‌تک محصولات، یه روز وقت می‌گیره.</p></div>
     <div class="glass"><div class="n">۴</div><h3>محتوای «بعداً»</h3><p>توضیح محصول و سئو همیشه می‌مونه برای بعدی که هیچ‌وقت نمی‌رسه.</p></div>
   </div>
+</div></section>
+
+<section id="demo"><div class="w dwrap">
+  <div class="dtxt">
+    <span class="lab">دموی تعاملی</span>
+    <h2>همین‌جا امتحانش کن.</h2>
+    <p class="sub">این یه نسخه‌ی شبیه‌سازی‌شده از فروشیاره. روی دکمه‌ها بزن یا خودت اسم یه محصول رو بنویس و ببین ربات چطوری جواب می‌ده. هیچ اطلاعاتی جایی ارسال نمی‌شه.</p>
+    <ul class="dlist"><li>➕ افزودن محصول با عکس</li><li>💸 تغییر گروهی قیمت</li><li>📊 ورود محصولات با اکسل</li><li>✍️ توضیح و 🔍 سئو با هوش مصنوعی</li><li>🎟 ساخت کد تخفیف</li><li>🖼 تبدیل عکس به WebP</li></ul>
+    <a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>نسخه‌ی واقعی: ۷ روز رایگان ←</a>
+  </div>
+  <div data-demo><noscript>برای دیدن دمو، جاوااسکریپت مرورگر رو روشن کن.</noscript></div>
 </div></section>
 
 <section id="bots"><div class="w">
@@ -274,19 +334,19 @@ nav a{display:inline-block}
 </div></section>
 
 <section id="blog"><div class="w">
-  <span class="lab">وبلاگ</span>
+  <span class="lab">مقالات</span>
   <h2>راهنمای مدیریت ووکامرس</h2>
   <div class="bposts">
     <a class="glass bpost" href="/blog/woocommerce-bulk-price-update/"><picture><source srcset="/blog/images/woocommerce-bulk-price-update.webp" type="image/webp"><img src="/blog/images/woocommerce-bulk-price-update.jpg" width="1200" height="630" alt="تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه" loading="lazy"></picture><h3>تغییر گروهی قیمت ووکامرس؛ از یک روز کار به چند دقیقه</h3></a>
     <a class="glass bpost" href="/blog/manage-woocommerce-on-mobile/"><picture><source srcset="/blog/images/manage-woocommerce-on-mobile.webp" type="image/webp"><img src="/blog/images/manage-woocommerce-on-mobile.jpg" width="1200" height="630" alt="مدیریت ووکامرس با موبایل؛ فروشگاهت رو از توی جیبت اداره کن" loading="lazy"></picture><h3>مدیریت ووکامرس با موبایل؛ فروشگاهت رو از توی جیبت اداره کن</h3></a>
     <a class="glass bpost" href="/blog/bale-bot-for-online-store/"><picture><source srcset="/blog/images/bale-bot-for-online-store.webp" type="image/webp"><img src="/blog/images/bale-bot-for-online-store.jpg" width="1200" height="630" alt="ربات بله برای فروشگاه اینترنتی؛ مدیریت ووکامرس بدون فیلترشکن" loading="lazy"></picture><h3>ربات بله برای فروشگاه اینترنتی؛ مدیریت ووکامرس بدون فیلترشکن</h3></a>
   </div>
-  <p class="more"><a href="/blog/">همه‌ی مطالب وبلاگ ←</a></p>
+  <p class="more"><a href="/blog/">همه‌ی مقالات ←</a></p>
 </div></section>
 
 <div class="w">
   <div class="end"><h2>پنل رو ببند. تلگرام رو باز کن.</h2><p>فروشیار منتظرته.</p><a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>شروع با فروشیار ←</a></div>
-  <footer><span>© مای‌وب‌بات</span><span><a href="/blog/">وبلاگ</a><span class="sep">•</span><a href="https://t.me/mywebbotchannel">کانال تلگرام</a><span class="sep">•</span><a href="https://t.me/mywebsiteirbot">ربات تلگرام</a><span class="sep">•</span><a href="https://ble.ir/mywebbot">ربات بله</a></span></footer>
+  <footer><span>© مای‌وب‌بات</span><span><a href="/features/">ویژگی‌ها</a><span class="sep">•</span><a href="/blog/">مقالات</a><span class="sep">•</span><a href="https://t.me/mywebbotchannel">کانال تلگرام</a><span class="sep">•</span><a href="https://t.me/mywebsiteirbot">ربات تلگرام</a><span class="sep">•</span><a href="https://ble.ir/mywebbot">ربات بله</a></span></footer>
 </div>
 
 <script>
@@ -356,7 +416,15 @@ function card(b,pre,withFeats){
 document.getElementById("stack").innerHTML=BOTS.map(function(b){return card(b,"s",false)}).join('');
 document.getElementById("bots-grid").innerHTML=BOTS.map(function(b){return card(b,"g",true)}).join('');
 document.querySelectorAll("[data-tg]").forEach(function(a){a.href=TG});
+// rotating pain points
+(function(){var ps=document.querySelectorAll("#pain p"),i=0;if(ps.length<2)return;
+ setInterval(function(){if(document.hidden)return;var a=ps[i];a.classList.remove("on");a.classList.add("out");
+  setTimeout(function(){a.classList.remove("out")},700);i=(i+1)%ps.length;ps[i].classList.add("on")},3200)})();
+// explainer video: big play button
+document.querySelectorAll(".vplay").forEach(function(w){var v=w.querySelector("video"),b=w.querySelector(".playb");
+ v.controls=false;b.addEventListener("click",function(){w.classList.add("on");v.controls=true;v.play()});v.addEventListener("play",function(){w.classList.add("on");v.controls=true})});
 </script>
 <script src="/assets/start.js" defer></script>
+<script src="/assets/demo.js" defer></script>
 </body>
 </html>
