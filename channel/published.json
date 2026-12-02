@@ -3,5 +3,10 @@
     "id": "ep01-add-product",
     "at": "2026-12-02T15:46:17Z",
     "telegram_message_id": 2
+  },
+  {
+    "id": "ep00-intro",
+    "at": "2026-12-02T15:50:34Z",
+    "telegram_message_id": 4
   }
 ]
