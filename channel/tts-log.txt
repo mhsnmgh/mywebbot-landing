@@ -1,6 +1,1 @@
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/03-excel-import 4D8rX5FMrycxXbF6iW0I D = [4.548667, 5.2, 7.04, 3.064896]
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/04-ai-description 4D8rX5FMrycxXbF6iW0I D = [5.370729, 6.409896, 6.799604, 3.134125]
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/05-ai-seo 4D8rX5FMrycxXbF6iW0I D = [2.887, 7.279375, 5.919729, 3.318]
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/06-discount-code 4D8rX5FMrycxXbF6iW0I D = [3.994792, 2.724083, 7.223792, 3.305729]
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/07-webp-images 4D8rX5FMrycxXbF6iW0I D = [3.28, 4.983229, 7.666875, 3.329875]
-/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/08-telegram-and-bale 4D8rX5FMrycxXbF6iW0I D = [3.191896, 5.708646, 6.834958, 3.383812]
+/home/runner/work/mywebbot-landing/mywebbot-landing/channel/voice-tests/outro 4D8rX5FMrycxXbF6iW0I D = [4.702208, 4.0, 4.029021, 4.000542]
