@@ -1,11 +1,12 @@
 {
- "voice": "fa-IR-FaridNeural",
+ "engine": "elevenlabs",
+ "voice": "4D8rX5FMrycxXbF6iW0I",
  "rate": "+0%",
  "D": [
-  3.559417,
-  5.1825,
-  6.842292,
-  3.758458
+  4.441687,
+  6.721312,
+  7.358833,
+  3.228375
  ],
- "hash": "f6c8e5ad8552a39b566c38059d97b105f39423f2"
+ "hash": "c08d114b48208508f3a737866dbfcf2a42c976cb"
 }
