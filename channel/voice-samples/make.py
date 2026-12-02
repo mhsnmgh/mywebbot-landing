@@ -8,7 +8,7 @@ def mp3(src, name):
 
 # 1) Piper (open source, runs offline)
 from piper import PiperVoice
-for v in ['amir', 'gyro', 'ganji', 'ganji_adabi', 'reza_ibrahim', 'gamma']:
+for v in ['amir', 'gyro', 'ganji', 'ganji_adabi', 'reza_ibrahim']:
     try:
         base = f'https://huggingface.co/rhasspy/piper-voices/resolve/main/fa/fa_IR/{v}/medium/fa_IR-{v}-medium.onnx'
         for ext in ['', '.json']: urllib.request.urlretrieve(base + ext, f'/tmp/{v}.onnx{ext}')
