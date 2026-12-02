@@ -194,7 +194,7 @@ HEAD = """<!DOCTYPE html>
 """
 
 FOOT = """
-<div class="w"><footer><span>© مای‌وب‌بات</span><span>mywebbot.ir</span></footer></div>
+<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a></span></footer></div>
 <script src="/assets/start.js" defer></script>
 </body>
 </html>
