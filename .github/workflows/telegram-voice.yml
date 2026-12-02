@@ -1,0 +1,24 @@
+name: Telegram channel voiceover
+
+on:
+  push:
+    branches: [main]
+    paths: ['channel/episodes/*/vo.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts==7.0.2 && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 channel/tts.py
+      - name: Commit voice files
+        run: |
+          git config user.name "mywebbot-channel"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add channel/episodes
+          git diff --cached --quiet || (git commit -m "channel: generate voiceover" && git pull --rebase -q && git push)

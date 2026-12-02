@@ -25,3 +25,6 @@ ffmpeg -i /tmp/silent.mp4 -i ../episodes/01-add-product/mix.wav -c:v copy -c:a a
 ## پروفایل کانال
 `profile/description.txt` (حداکثر ۲۵۵ کاراکتر) و `profile/avatar.jpg` (ساخته‌شده با `node profile/make-avatar.js`). هر تغییری توی `profile/` روی main، workflow «Telegram channel profile» رو اجرا می‌کنه و توضیحات و عکس کانال رو ست می‌کنه. بات باید دسترسی «Change channel info» داشته باشه.
 پستی که `"pin": true` داره بعد از انتشار پین می‌شه (دسترسی «Pin messages»).
+
+## صدای رایگان (edge-tts)
+متن صدا رو توی `episodes/NN-slug/vo.txt` بنویس (هر خط یه جمله). وقتی روی main پوش بشه، workflow «Telegram channel voiceover» با edge-tts صدای `vo.wav` و مدت هر خط (`vo.json` → `D`) رو می‌سازه و کامیت می‌کنه. با `# voices: A, B` صدای دوم به‌عنوان نمونه (`vo-<name>.wav`) ساخته می‌شه.
