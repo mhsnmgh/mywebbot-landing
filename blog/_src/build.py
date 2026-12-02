@@ -26,6 +26,7 @@ SITE = "https://mywebbot.ir"
 TG = "https://t.me/mywebsiteirbot"
 BALE = "https://ble.ir/mywebbot"
 FAQ_TITLE = "سؤالات متداول"
+FEATURES_DATE = "2026-12-02"  # bump when /features/ changes
 
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
@@ -188,7 +189,7 @@ HEAD = """<!DOCTYPE html>
 
 <header><div class="w"><div class="bar">
   <a class="logo" href="/"><span class="dot"></span>مای‌وب‌بات</a>
-  <nav><a class="on" href="/blog/">وبلاگ</a><a href="/#why">مشکل</a><a href="/#bots">بات‌ها</a><a href="/#how">راه‌اندازی</a><a href="/#price">قیمت</a><a href="/#faq">سؤالات</a></nav>
+  <nav aria-label="منوی اصلی"><a href="/features/">ویژگی‌ها</a><a href="/#demo">دمو</a><a class="on" href="/blog/">مقالات</a><a href="/#bots">بات‌ها</a><a href="/#price">قیمت</a><a href="/#faq">سؤالات</a></nav>
   <a class="btn" href="{tg}" data-start>۷ روز رایگان</a>
 </div></div></header>
 """
@@ -290,7 +291,7 @@ def build_post(p, posts):
 
     page = head + f"""
 <main class="w">
-  <div class="crumb"><a href="/">مای‌وب‌بات</a> / <a href="/blog/">وبلاگ</a></div>
+  <div class="crumb"><a href="/">مای‌وب‌بات</a> / <a href="/blog/">مقالات</a></div>
   <div class="ahead">
     <span class="lab">فروشیار</span>
     <h1>{html.escape(p['h1'])}</h1>
@@ -324,7 +325,7 @@ def build_index(posts):
     page = head + f"""
 <main class="w">
   <div class="bhero">
-    <span class="lab">وبلاگ</span>
+    <span class="lab">مقالات</span>
     <h1>فروشگاهت رو <span>ساده‌تر</span> اداره کن.</h1>
     <p>نکته‌ها و آموزش‌های کوتاه برای مدیریت فروشگاه ووکامرسی، از تغییر قیمت تا کار با گوشی و ربات‌های تلگرام و بله.</p>
   </div>
@@ -340,6 +341,7 @@ def build_sitemap(posts):
     today = datetime.date.today().isoformat()
     urls = [(SITE + "/", today), (SITE + "/blog/", max([p["date"] for p in posts] or [today]))]
     urls += [(f"{SITE}/blog/{p['slug']}/", p["date"]) for p in posts]
+    urls.insert(1, (SITE + "/features/", FEATURES_DATE))
     sm = ROOT / "sitemap.xml"
     old = sm.read_text(encoding="utf-8") if sm.exists() else ""
     home = re.search(r"<loc>https://mywebbot.ir/</loc><lastmod>([\d-]+)</lastmod>", old)
