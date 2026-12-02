@@ -1,0 +1,2 @@
+/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/02-bulk-price fa-IR-FaridNeural D = [3.559417, 5.1825, 6.842292, 3.758458]
+/home/runner/work/mywebbot-landing/mywebbot-landing/channel/episodes/02-bulk-price fa-IR-DilaraNeural D = [3.518125, 4.857167, 6.42225, 3.527667]
