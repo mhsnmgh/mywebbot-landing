@@ -105,6 +105,34 @@ function mugSVG(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 10
 function confetti(p,n){var s="";for(var i=0;i<n;i++){var c=["#3cc164","#ffd25e","#ffa9c0","#8fb4ff","#a37bff","#ff7a8a"][i%6];s+='<div class="a" id="'+p+i+'" style="width:'+(14+rnd(i+n)*14)+'px;height:'+(22+rnd(i*3)*16)+'px;background:'+c+';border-radius:'+(i%3===0?'50%':'4px')+'"></div>'}return s}
 function burst(p,cx,cy,u,a,dur,spread){var c=seg(u,a,a+(dur||1.5));for(var i=0;;i++){var el=$(p+i);if(!el)break;var ang=rnd(i)*6.28,r=eo(c)*((spread||300)+rnd(i+2)*(spread||300));set(el,cx+Math.cos(ang)*r,cy+Math.sin(ang)*r*.7+c*c*400,1,c*720*(rnd(i+5)-.5),c>0&&c<1?1-seg(c,.6,1):0);}}
 
+/* ================= reusable chat phone =================
+ msgs: [{who:"me"|"bot", html:"...", t:<pop time>, y:<center y in screen>, style:"extra css"}]
+ bot messages get a typing indicator 0.9s before they appear. */
+function chatPhone(p,msgs){
+ var h=phoneSVG(620,1240,'<rect x="22" y="22" width="576" height="1196" rx="54" fill="#d9ead6"/>')+
+  '<div style="position:absolute;left:22px;top:22px;width:576px;height:1196px;border-radius:54px;overflow:hidden">'+
+  '<div style="height:150px;background:#fff;display:flex;align-items:center;gap:18px;padding:60px 30px 0;font-weight:900;font-size:40px;box-shadow:0 4px 10px -6px rgba(0,0,0,.2)"><span id="'+p+'av" style="width:84px;height:84px;display:inline-block"></span><div>فروشیار<div style="font-size:26px;color:#3cc164;font-weight:500">آنلاین</div></div></div>';
+ msgs.forEach(function(m,i){
+  h+='<div class="a bubble '+m.who+'" id="'+p+'b'+i+'" style="font-size:34px;'+(m.style||'')+'">'+m.html+'</div>';
+  if(m.who==="bot")h+='<div class="a" id="'+p+'ty'+i+'" style="background:#fff;border-radius:26px;padding:18px 26px;display:flex;gap:10px">'+[0,1,2].map(function(){return '<i class="td" style="width:16px;height:16px;border-radius:50%;background:#7fd88a"></i>'}).join('')+'</div>';
+ });
+ return h+'</div>';
+}
+function chatBuild(p){mk(p+'av',p+'av','green','bag',84)}
+function chatSfx(msgs){var r=[];msgs.forEach(function(m){r.push([m.t,"pop",m.who==="bot"?.35:.28]);if(m.who==="bot")r.push([m.t+.1,"chime",.2])});return r}
+function chatDraw(p,u,msgs){
+ msgs.forEach(function(m,i){var el=$(p+'b'+i),w=el.offsetWidth,x=m.who==="me"?576-26-w/2:26+w/2,a=pop(u,m.t);set(el,x,m.y,a[0],0,a[1]);
+  if(m.who==="bot"){var ty=$(p+'ty'+i),o=seg(u,m.t-.9,m.t-.7)*(1-seg(u,m.t-.1,m.t));set(ty,26+ty.offsetWidth/2,m.y-60,1,0,o);
+   ty.querySelectorAll(".td").forEach(function(d,k){d.style.transform="translateY("+(Math.sin(u*12-k)*5)+"px)"});}});
+}
+/* a standard "chat" scene for an episode: headline + phone */
+function chatScene(from,head,msgs,extraSfx){var p="c"+from+"_";
+ return {from:from,
+  html:'<div class="a head" id="'+p+'h" style="font-size:84px">'+head+'</div><div class="a" id="'+p+'ph" style="width:620px;height:1240px">'+chatPhone(p,msgs)+'</div>',
+  build:function(){chatBuild(p)},
+  sfx:chatSfx(msgs).concat(extraSfx||[]),
+  draw:function(u){var h=pop(u,.15,.6);set(p+'h',540,250,h[0],0,h[1]);var ph=eo(seg(u,0,.7));set(p+'ph',540,lerp(2200,1140,ph),1,0,1);chatDraw(p,u,msgs);}};
+}
 /* ================= episode + timeline ================= */
 var SFX=[];  // [time, kind, gain] — read by mix.py
 function sfx(t,kind,g){SFX.push([+t.toFixed(3),kind,g==null?.3:g])}

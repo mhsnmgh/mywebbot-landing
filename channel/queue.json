@@ -36,6 +36,13 @@
       "caption": "episodes/02-bulk-price/caption.html"
     },
     {
+      "id": "ep03-excel-import",
+      "type": "video",
+      "media": "episodes/03-excel-import/video.mp4",
+      "thumb": "episodes/03-excel-import/thumb.jpg",
+      "caption": "episodes/03-excel-import/caption.html"
+    },
+    {
       "id": "blog-manage-woocommerce-on-mobile",
       "type": "photo",
       "media": "../blog/images/manage-woocommerce-on-mobile.jpg",
