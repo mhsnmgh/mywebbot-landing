@@ -9,7 +9,7 @@
 - انتشار فوری: یه خط به `publish-now.txt` اضافه کن و روی main پوش کن، یا Actions → Telegram channel → Run workflow.
 
 ## ویدیوی فیچرها
-هر فیچر یه قسمت توی `episodes/NN-slug/` داره: `scene.js` (انیمیشن)، `vo.wav` (صدای فارسی)، `caption.html`، و خروجی `video.mp4` + `cover.jpg`.
+هر فیچر یه قسمت توی `episodes/NN-slug/` داره: `scene.js` (انیمیشن)، `vo.wav` (صدای فارسی)، `caption.html`، و خروجی `video.mp4` + `thumb.jpg` (۱۸۰×۳۲۰، زیر ۲۰۰ کیلوبایت).
 موتور مشترک (پس‌زمینه، کاراکتر فروشیار، فونت کمند، پایان‌بندی «۷ روز رایگان») توی `studio/` ـه.
 
 ساخت یه قسمت:
@@ -21,3 +21,7 @@ python3 mix.py 01-add-product                      # صدا + موسیقی + ا�
 ffmpeg -i /tmp/silent.mp4 -i ../episodes/01-add-product/mix.wav -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart ../episodes/01-add-product/video.mp4
 ```
 صدا با vidIQ ساخته می‌شه (صدای «Connery - Persian Narrator»)، هر جمله یه خط؛ مدت هر خط می‌ره توی `EP.D` داخل `scene.js`. اسم برند رو برای صدا «مای وب بات» بنویس.
+
+## پروفایل کانال
+`profile/description.txt` (حداکثر ۲۵۵ کاراکتر) و `profile/avatar.jpg` (ساخته‌شده با `node profile/make-avatar.js`). هر تغییری توی `profile/` روی main، workflow «Telegram channel profile» رو اجرا می‌کنه و توضیحات و عکس کانال رو ست می‌کنه. بات باید دسترسی «Change channel info» داشته باشه.
+پستی که `"pin": true` داره بعد از انتشار پین می‌شه (دسترسی «Pin messages»).

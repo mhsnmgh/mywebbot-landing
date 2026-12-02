@@ -72,6 +72,13 @@ def main():
     tg = send(f'https://api.telegram.org/bot{os.environ["TELEGRAM_BOT_TOKEN"]}', os.environ['TELEGRAM_CHANNEL'], post, q.get('buttons'))
     rec['telegram_message_id'] = tg['message_id']
     print('telegram ok, message', tg['message_id'])
+    if post.get('pin'):
+        try:
+            call(f'https://api.telegram.org/bot{os.environ["TELEGRAM_BOT_TOKEN"]}', 'pinChatMessage',
+                 {'chat_id': os.environ['TELEGRAM_CHANNEL'], 'message_id': tg['message_id'], 'disable_notification': 'true'}, {})
+            print('pinned')
+        except SystemExit as e:  # bot may lack the pin right; the post itself is out
+            print('pin failed:', e, file=sys.stderr)
     if os.environ.get('BALE_BOT_TOKEN') and os.environ.get('BALE_CHANNEL'):
         try:
             bl = send(f'https://tapi.bale.ai/bot{os.environ["BALE_BOT_TOKEN"]}', os.environ['BALE_CHANNEL'], post, q.get('buttons'))

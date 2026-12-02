@@ -1,12 +1,50 @@
 {
   "_doc": "Posts go out in this order, one per run. Each run publishes the first entry whose id is not in published.json. type: video | photo | text. Paths are relative to channel/. Add new posts at the end.",
   "buttons": [
-    [{"text": "🚀 شروع در تلگرام", "url": "https://t.me/mywebsiteirbot"}, {"text": "💬 شروع در بله", "url": "https://ble.ir/mywebbot"}]
+    [
+      {
+        "text": "🚀 شروع در تلگرام",
+        "url": "https://t.me/mywebsiteirbot"
+      },
+      {
+        "text": "💬 شروع در بله",
+        "url": "https://ble.ir/mywebbot"
+      }
+    ]
   ],
   "posts": [
-    {"id": "ep01-add-product", "type": "video", "media": "episodes/01-add-product/video.mp4", "thumb": "episodes/01-add-product/cover.jpg", "caption": "episodes/01-add-product/caption.html"},
-    {"id": "blog-manage-woocommerce-on-mobile", "type": "photo", "media": "../blog/images/manage-woocommerce-on-mobile.jpg", "caption": "posts/blog-manage-woocommerce-on-mobile.html"},
-    {"id": "blog-woocommerce-bulk-price-update", "type": "photo", "media": "../blog/images/woocommerce-bulk-price-update.jpg", "caption": "posts/blog-woocommerce-bulk-price-update.html"},
-    {"id": "blog-bale-bot-for-online-store", "type": "photo", "media": "../blog/images/bale-bot-for-online-store.jpg", "caption": "posts/blog-bale-bot-for-online-store.html"}
+    {
+      "id": "ep01-add-product",
+      "type": "video",
+      "media": "episodes/01-add-product/video.mp4",
+      "thumb": "episodes/01-add-product/thumb.jpg",
+      "caption": "episodes/01-add-product/caption.html"
+    },
+    {
+      "id": "ep00-intro",
+      "type": "video",
+      "media": "episodes/00-intro/video.mp4",
+      "thumb": "episodes/00-intro/thumb.jpg",
+      "caption": "episodes/00-intro/caption.html",
+      "pin": true
+    },
+    {
+      "id": "blog-manage-woocommerce-on-mobile",
+      "type": "photo",
+      "media": "../blog/images/manage-woocommerce-on-mobile.jpg",
+      "caption": "posts/blog-manage-woocommerce-on-mobile.html"
+    },
+    {
+      "id": "blog-woocommerce-bulk-price-update",
+      "type": "photo",
+      "media": "../blog/images/woocommerce-bulk-price-update.jpg",
+      "caption": "posts/blog-woocommerce-bulk-price-update.html"
+    },
+    {
+      "id": "blog-bale-bot-for-online-store",
+      "type": "photo",
+      "media": "../blog/images/bale-bot-for-online-store.jpg",
+      "caption": "posts/blog-bale-bot-for-online-store.html"
+    }
   ]
 }
