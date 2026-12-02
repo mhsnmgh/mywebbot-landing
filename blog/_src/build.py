@@ -177,9 +177,10 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 {ogimg}<meta name="twitter:card" content="{twcard}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234fbf6d'/%3E%3C/svg%3E">
-<link rel="preload" href="/blog/assets/fonts/kamand-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/kamand-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/blog/assets/blog.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -193,7 +194,7 @@ HEAD = """<!DOCTYPE html>
 """
 
 FOOT = """
-<div class="w"><footer><span>© مای‌وب‌بات</span><span>mywebbot.ir</span></footer></div>
+<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a></span></footer></div>
 <script src="/assets/start.js" defer></script>
 </body>
 </html>
@@ -266,7 +267,8 @@ def build_post(p, posts):
          "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "fa-IR",
          "mainEntityOfPage": url, "keywords": p.get("keyword", ""),
          "author": {"@type": "Organization", "name": "مای‌وب‌بات", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "name": "مای‌وب‌بات", "url": SITE + "/"}},
+         "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "مای‌وب‌بات", "url": SITE + "/",
+                       "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-512.png"}}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "مای‌وب‌بات", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "وبلاگ", "item": SITE + "/blog/"},
