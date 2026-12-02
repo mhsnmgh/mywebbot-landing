@@ -235,6 +235,16 @@ section[id],#video{scroll-margin-top:90px}
 .dlist{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .dlist li{background:#fff;border-radius:12px;padding:5px 12px;font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.04)}
 @media(max-width:860px){.vwrap,.dwrap{grid-template-columns:1fr;gap:34px;text-align:center}.vtxt .sub,.dtxt .sub{margin-inline:auto}.vtxt h2,.dtxt h2{margin-inline:auto}.dlist{justify-content:center}.vtxt .ctas{justify-content:center}}
+
+/* trusted by */
+.trust{padding:10px 0 0}
+.trust-t{text-align:center;color:var(--mut);font-size:14px;font-weight:700;margin-bottom:16px}
+.trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.trust-row a{display:flex;align-items:center;gap:10px;min-width:190px;justify-content:center;background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:20px;padding:14px 22px;font-weight:900;font-size:17px;color:#3d4a42;box-shadow:0 10px 30px rgba(20,50,30,.06);filter:grayscale(1);opacity:.85;transition:.25s}
+.trust-row a:hover{filter:none;opacity:1;transform:translateY(-2px);color:var(--ink)}
+.trust-row img{height:40px;width:auto;display:block}
+.trust-row .tl{font-size:22px}
+@media(max-width:760px){.trust{padding-top:30px}.trust-row{gap:10px;padding:0 4px}.trust-row a{min-width:0;flex:1 1 30%;padding:12px 8px;font-size:14px;flex-direction:column;gap:2px;filter:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -256,6 +266,15 @@ section[id],#video{scroll-margin-top:90px}
   </div>
   <div class="stack" id="stack"></div>
 </div>
+
+<section id="trust" class="trust" aria-label="فروشگاه‌هایی که از فروشیار استفاده می‌کنن"><div class="w">
+  <p class="trust-t">فروشگاه‌هایی که به مای‌وب‌بات اعتماد کردن</p>
+  <div class="trust-row">
+    <a href="https://myboardgames.ir" target="_blank" rel="noopener" title="مای بردگیمز"><span class="tl" aria-hidden="true">🎲</span>مای بردگیمز</a>
+    <a href="https://lunabakery.ir" target="_blank" rel="noopener" title="لونا بیکری"><span class="tl" aria-hidden="true">🥐</span>لونا بیکری</a>
+    <a href="https://kiddaro.ir" target="_blank" rel="noopener" title="کیدارو"><span class="tl" aria-hidden="true">🧸</span>کیدارو</a>
+  </div>
+</div></section>
 
 <section id="video" class="vsec"><div class="w vwrap">
   <div class="vtxt">
