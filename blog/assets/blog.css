@@ -1,7 +1,8 @@
-@font-face{font-family:Kamand;font-weight:400;font-display:swap;src:url(/blog/assets/fonts/kamand-400.woff2) format('woff2')}
-@font-face{font-family:Kamand;font-weight:500;font-display:swap;src:url(/blog/assets/fonts/kamand-500.woff2) format('woff2')}
-@font-face{font-family:Kamand;font-weight:700;font-display:swap;src:url(/blog/assets/fonts/kamand-700.woff2) format('woff2')}
-@font-face{font-family:Kamand;font-weight:900;font-display:swap;src:url(/blog/assets/fonts/kamand-900.woff2) format('woff2')}
+@font-face{font-family:Kamand;font-weight:400;font-display:swap;src:url(/assets/fonts/kamand-400.woff2) format('woff2')}
+@font-face{font-family:Kamand;font-weight:500;font-display:swap;src:url(/assets/fonts/kamand-500.woff2) format('woff2')}
+@font-face{font-family:Kamand;font-weight:700;font-display:swap;src:url(/assets/fonts/kamand-700.woff2) format('woff2')}
+@font-face{font-family:Kamand;font-weight:900;font-display:swap;src:url(/assets/fonts/kamand-900.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:url(/assets/fonts/vazirmatn.woff2) format('woff2')}
 :root{--bg:#eef3ec;--ink:#14231a;--mut:#64716a;--white:#fff;--dark:#163222;--green:#2f9e57}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
