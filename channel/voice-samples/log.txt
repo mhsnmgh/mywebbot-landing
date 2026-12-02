@@ -1,0 +1,9 @@
+fail piper-amir: FileNotFoundError(2, 'No such file or directory')
+fail piper-gyro: FileNotFoundError(2, 'No such file or directory')
+fail piper-ganji: FileNotFoundError(2, 'No such file or directory')
+fail piper-ganji_adabi: FileNotFoundError(2, 'No such file or directory')
+fail piper-reza_ibrahim: FileNotFoundError(2, 'No such file or directory')
+fail piper-gamma: <HTTPError 404: 'Not Found'>
+fail meta-mms: FileNotFoundError(2, 'No such file or directory')
+fail fa-IR-FaridNeural: FileNotFoundError(2, 'No such file or directory')
+fail fa-IR-DilaraNeural: FileNotFoundError(2, 'No such file or directory')
