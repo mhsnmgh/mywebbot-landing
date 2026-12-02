@@ -165,11 +165,12 @@ function render(t){
 window.__ready=false;
 var ep=(location.search.match(/ep=([\w-]+)/)||[])[1];
 var s=document.createElement("script");s.src="../episodes/"+ep+"/scene.js";
-s.onload=function(){setup();build();
+s.onload=function(){fetch("../episodes/"+ep+"/vo.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(v){if(v&&v.D)EP.D=v.D;boot()})};
+function boot(){setup();build();
  fetch("bale-logo.svg").then(function(r){return r.text()}).then(function(x){x=x.replace(/<\?xml[^>]*>/,"").replace(/id="bg"/,'id="bgBO"').replace(/url\(#bg\)/,"url(#bgBO)");$("oBale").innerHTML=x;var v=$("oBale").querySelector("svg");v.setAttribute("width","100%");v.setAttribute("height","100%");if(EP.onBale)EP.onBale(x)})
  .catch(function(){}).then(function(){document.fonts.ready.then(function(){window.TOTAL=TOTAL;window.SFX=SFX;window.__ready=true;render(0);
    if(!/render=1/.test(location.search)){var t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%TOTAL);requestAnimationFrame(loop)})();}})});
-};
+}
 document.body.appendChild(s);
 </script>
 </body>
