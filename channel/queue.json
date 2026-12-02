@@ -43,6 +43,41 @@
       "caption": "episodes/03-excel-import/caption.html"
     },
     {
+      "id": "ep04-ai-description",
+      "type": "video",
+      "media": "episodes/04-ai-description/video.mp4",
+      "thumb": "episodes/04-ai-description/thumb.jpg",
+      "caption": "episodes/04-ai-description/caption.html"
+    },
+    {
+      "id": "ep05-ai-seo",
+      "type": "video",
+      "media": "episodes/05-ai-seo/video.mp4",
+      "thumb": "episodes/05-ai-seo/thumb.jpg",
+      "caption": "episodes/05-ai-seo/caption.html"
+    },
+    {
+      "id": "ep06-discount-code",
+      "type": "video",
+      "media": "episodes/06-discount-code/video.mp4",
+      "thumb": "episodes/06-discount-code/thumb.jpg",
+      "caption": "episodes/06-discount-code/caption.html"
+    },
+    {
+      "id": "ep07-webp-images",
+      "type": "video",
+      "media": "episodes/07-webp-images/video.mp4",
+      "thumb": "episodes/07-webp-images/thumb.jpg",
+      "caption": "episodes/07-webp-images/caption.html"
+    },
+    {
+      "id": "ep08-telegram-and-bale",
+      "type": "video",
+      "media": "episodes/08-telegram-and-bale/video.mp4",
+      "thumb": "episodes/08-telegram-and-bale/thumb.jpg",
+      "caption": "episodes/08-telegram-and-bale/caption.html"
+    },
+    {
       "id": "blog-manage-woocommerce-on-mobile",
       "type": "photo",
       "media": "../blog/images/manage-woocommerce-on-mobile.jpg",
