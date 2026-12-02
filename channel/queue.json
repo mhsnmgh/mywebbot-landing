@@ -29,6 +29,13 @@
       "pin": true
     },
     {
+      "id": "ep02-bulk-price",
+      "type": "video",
+      "media": "episodes/02-bulk-price/video.mp4",
+      "thumb": "episodes/02-bulk-price/thumb.jpg",
+      "caption": "episodes/02-bulk-price/caption.html"
+    },
+    {
       "id": "blog-manage-woocommerce-on-mobile",
       "type": "photo",
       "media": "../blog/images/manage-woocommerce-on-mobile.jpg",
