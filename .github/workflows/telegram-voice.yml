@@ -16,7 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -U edge-tts
       - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - run: python3 channel/tts.py 2>&1 | tee channel/tts-log.txt; exit ${PIPESTATUS[0]}
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 channel/tts.py 2>&1 | tee channel/tts-log.txt; exit ${PIPESTATUS[0]}
         shell: bash
       - name: Commit voice files (and the log, even on failure)
         if: always()
