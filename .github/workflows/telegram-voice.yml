@@ -3,7 +3,7 @@ name: Telegram channel voiceover
 on:
   push:
     branches: [main]
-    paths: ['channel/episodes/*/vo.txt']
+    paths: ['channel/episodes/*/vo.txt', 'channel/voice-tests/*/vo.txt']
   workflow_dispatch:
 
 permissions:
@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "mywebbot-channel"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add channel/episodes channel/tts-log.txt
+          git add channel/episodes channel/voice-tests channel/tts-log.txt
           git diff --cached --quiet || (git commit -m "channel: generate voiceover" && git pull --rebase -q && git push)
