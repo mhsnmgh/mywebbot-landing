@@ -6,7 +6,7 @@
 - `published.json`: پست‌های منتشرشده (خود workflow آپدیتش می‌کنه).
 - `publish.py`: ارسال به تلگرام (و اگه `BALE_BOT_TOKEN` و `BALE_CHANNEL` ست باشن، به کانال بله هم).
 - Secrets لازم: `TELEGRAM_BOT_TOKEN`، `TELEGRAM_CHANNEL`.
-- انتشار فوری یا تست: Actions → Telegram channel → Run workflow.
+- انتشار فوری: یه خط به `publish-now.txt` اضافه کن و روی main پوش کن، یا Actions → Telegram channel → Run workflow.
 
 ## ویدیوی فیچرها
 هر فیچر یه قسمت توی `episodes/NN-slug/` داره: `scene.js` (انیمیشن)، `vo.wav` (صدای فارسی)، `caption.html`، و خروجی `video.mp4` + `cover.jpg`.
