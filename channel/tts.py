@@ -55,7 +55,7 @@ async def episode(d):
 
 async def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    for f in sorted(glob.glob(f'{here}/episodes/*/vo.txt')):
+    for f in sorted(glob.glob(f'{here}/episodes/*/vo.txt') + glob.glob(f'{here}/voice-tests/*/vo.txt')):
         await episode(os.path.dirname(f))
 
 asyncio.run(main())
