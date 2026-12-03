@@ -246,6 +246,10 @@ section[id],#video{scroll-margin-top:90px}
 .trust-row img{height:44px;width:auto;display:block;object-fit:contain}.trust-row img.wide{height:36px;max-width:170px}
 .trust-row .tl{font-size:22px}
 @media(max-width:760px){.trust{padding-top:30px}.trust-row{gap:10px;padding:0 4px}.trust-row{display:grid;grid-template-columns:1fr 1fr}.trust-row a{min-width:0;height:auto;padding:12px 8px;font-size:13.5px;flex-direction:column;gap:6px;filter:none;opacity:1;text-align:center;line-height:1.5}.trust-row img{height:40px}.trust-row img.wide{height:30px;max-width:140px;margin:5px 0}}
+
+.promo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-8px 0 22px;font-size:15px;font-weight:700;color:#bff0c6}
+.pcode{font:900 16px/1 Vazirmatn,sans-serif;letter-spacing:2px;direction:ltr;background:#ffd25e;color:#163222;border:2px dashed #163222;border-radius:10px;padding:7px 12px;cursor:pointer;outline:2px solid #ffd25e}
+.pcode.ok::after{content:" ✓";letter-spacing:0}
 </style>
 </head>
 <body>
@@ -336,7 +340,7 @@ section[id],#video{scroll-margin-top:90px}
   <span class="lab">قیمت</span>
   <h2>یه اشتراک، همه‌چیز داخلشه.</h2>
   <div class="price">
-    <div class="glass main"><div>فروشیار<span class="sep">•</span>پریمیوم</div><div style="display:inline-block;margin-top:10px;background:#bff0c6;color:#163222;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700">۷ روز رایگان امتحانش کن</div><div class="amt"><s class="old" aria-label="قیمت قبلی">۸٬۰۰۰٬۰۰۰</s>۴٬۰۰۰٬۰۰۰ <small>تومان در ماه</small></div><a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>شروع ۷ روز رایگان ←</a><p style="opacity:.65;font-size:13px;margin-top:12px">بعد از ۷ روز اگه راضی بودی، اشتراک رو می‌خری.</p></div>
+    <div class="glass main"><div>فروشیار<span class="sep">•</span>پریمیوم</div><div style="display:inline-block;margin-top:10px;background:#bff0c6;color:#163222;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700">۷ روز رایگان امتحانش کن</div><div class="amt"><s class="old" aria-label="قیمت قبلی">۸٬۰۰۰٬۰۰۰</s>۴٬۰۰۰٬۰۰۰ <small>تومان در ماه</small></div><div class="promo">🎁 با کد <button type="button" class="pcode" data-copy="MYWEB" aria-label="کپی کد تخفیف MYWEB">MYWEB</button> ۵۰٪ تخفیف بگیر</div><a class="btn" href="https://t.me/mywebsiteirbot" data-tg data-start>شروع ۷ روز رایگان ←</a><p style="opacity:.65;font-size:13px;margin-top:12px">بعد از ۷ روز اگه راضی بودی، اشتراک رو می‌خری.</p></div>
     <div class="glass"><ul><li>همه‌ی امکانات مدیریت فروشگاه</li><li>۱۰۰ توکن هوش مصنوعی هدیه</li><li>توکن‌ها جدا از اشتراک‌ان و منقضی نمی‌شن</li><li>پشتیبانی مستقیم در تلگرام و بله</li></ul></div>
   </div>
 </div></section>
@@ -437,6 +441,8 @@ function card(b,pre,withFeats){
 document.getElementById("stack").innerHTML=BOTS.map(function(b){return card(b,"s",false)}).join('');
 document.getElementById("bots-grid").innerHTML=BOTS.map(function(b){return card(b,"g",true)}).join('');
 document.querySelectorAll("[data-tg]").forEach(function(a){a.href=TG});
+
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){try{navigator.clipboard.writeText(b.dataset.copy)}catch(e){}b.classList.add("ok");setTimeout(function(){b.classList.remove("ok")},1600)})});
 // rotating pain points
 (function(){var ps=document.querySelectorAll("#pain p"),i=0;if(ps.length<2)return;
  setInterval(function(){if(document.hidden)return;var a=ps[i];a.classList.remove("on");a.classList.add("out");
