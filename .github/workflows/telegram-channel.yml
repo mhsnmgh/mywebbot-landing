@@ -2,7 +2,12 @@ name: Telegram channel
 
 on:
   schedule:
-    - cron: '30 15 * * *'   # every day 15:30 UTC = 19:00 Tehran
+    # 19:00 Tehran = 15:30 UTC. GitHub sometimes drops scheduled runs, so there are
+    # extra retry slots; publish.py skips if something already went out today.
+    - cron: '33 15 * * *'
+    - cron: '3 16 * * *'
+    - cron: '33 16 * * *'
+    - cron: '13 17 * * *'
   push:
     branches: [main]
     paths: ['channel/publish-now.txt']   # edit this file on main to publish the next post right away
