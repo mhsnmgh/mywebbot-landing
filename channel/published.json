@@ -18,5 +18,10 @@
     "id": "ep03-excel-import",
     "at": "2026-12-04T05:17:30Z",
     "telegram_message_id": 10
+  },
+  {
+    "id": "ep04-ai-description",
+    "at": "2026-12-04T15:50:20Z",
+    "telegram_message_id": 11
   }
 ]
