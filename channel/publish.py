@@ -60,15 +60,12 @@ def main():
     done_ids = {d['id'] for d in done}
     want = os.environ.get('POST_ID')
     if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and done:
-        # several cron slots act as retries (GitHub sometimes drops scheduled runs);
-        # only the first one that actually runs each evening publishes
+        # GitHub can run scheduled jobs hours late, and there are several retry slots.
+        # A scheduled run only publishes if nothing went out in the last 20 hours.
         import datetime as dt
-        teh = dt.timezone(dt.timedelta(hours=3, minutes=30))
-        now = dt.datetime.now(teh)
-        slot = now.replace(hour=18, minute=30, second=0, microsecond=0)
         last = dt.datetime.fromisoformat(done[-1]['at'].replace('Z', '+00:00'))
-        if last >= slot:
-            print("already published in this evening's slot, skipping")
+        if dt.datetime.now(dt.timezone.utc) - last < dt.timedelta(hours=20):
+            print('a post went out less than 20h ago, skipping')
             return
     todo = [p for p in q['posts'] if (p['id'] == want if want else p['id'] not in done_ids)]
     if not todo:
