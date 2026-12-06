@@ -48,5 +48,10 @@
     "id": "blog-manage-woocommerce-on-mobile",
     "at": "2026-12-05T15:53:51Z",
     "telegram_message_id": 16
+  },
+  {
+    "id": "blog-woocommerce-bulk-price-update",
+    "at": "2026-12-06T22:27:58Z",
+    "telegram_message_id": 17
   }
 ]
