@@ -94,6 +94,41 @@
       "type": "photo",
       "media": "../blog/images/bale-bot-for-online-store.jpg",
       "caption": "posts/blog-bale-bot-for-online-store.html"
+    },
+    {
+      "id": "ep09-free-trial",
+      "type": "video",
+      "media": "episodes/09-free-trial/video.mp4",
+      "thumb": "episodes/09-free-trial/thumb.jpg",
+      "caption": "episodes/09-free-trial/caption.html"
+    },
+    {
+      "id": "ep10-edit-product",
+      "type": "video",
+      "media": "episodes/10-edit-product/video.mp4",
+      "thumb": "episodes/10-edit-product/thumb.jpg",
+      "caption": "episodes/10-edit-product/caption.html"
+    },
+    {
+      "id": "ep11-day-with-foroushyar",
+      "type": "video",
+      "media": "episodes/11-day-with-foroushyar/video.mp4",
+      "thumb": "episodes/11-day-with-foroushyar/thumb.jpg",
+      "caption": "episodes/11-day-with-foroushyar/caption.html"
+    },
+    {
+      "id": "ep12-before-after",
+      "type": "video",
+      "media": "episodes/12-before-after/video.mp4",
+      "thumb": "episodes/12-before-after/thumb.jpg",
+      "caption": "episodes/12-before-after/caption.html"
+    },
+    {
+      "id": "ep13-half-price",
+      "type": "video",
+      "media": "episodes/13-half-price/video.mp4",
+      "thumb": "episodes/13-half-price/thumb.jpg",
+      "caption": "episodes/13-half-price/caption.html"
     }
   ]
 }
