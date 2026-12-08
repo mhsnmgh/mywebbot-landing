@@ -42,6 +42,14 @@ jobs:
           POST_ID: ${{ inputs.post_id }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 channel/publish.py
+      - name: Also post it to Instagram
+        # Instagram must never block Telegram bookkeeping, so a failure here is reported but not fatal.
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 channel/instagram.py
       - name: Record what was published
         run: |
           git config user.name "mywebbot-channel"
