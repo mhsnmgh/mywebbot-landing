@@ -1,0 +1,67 @@
+name: Instagram
+
+# Manual Instagram publishing (any queued post by id) and the token refresh.
+# Daily posting happens inside the Telegram channel workflow, right after each Telegram post.
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'Post id from channel/queue.json to publish on Instagram (empty = only refresh the token)'
+        required: false
+      dry_run:
+        description: 'Dry run (send nothing)'
+        type: boolean
+        default: false
+  schedule:
+    # Every Monday and Thursday 06:17 UTC: refresh the 60-day token long before it expires.
+    - cron: '17 6 * * 1,4'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-channel   # shares published.json with the Telegram workflow
+  cancel-in-progress: false
+
+jobs:
+  refresh-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh the Instagram token and save it back to the repo secret
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "IG_ACCESS_TOKEN not set, nothing to refresh"; exit 0; fi
+          res=$(curl -sS -G https://graph.instagram.com/refresh_access_token \
+                  --data-urlencode grant_type=ig_refresh_token \
+                  --data-urlencode "access_token=$IG_ACCESS_TOKEN")
+          new=$(echo "$res" | jq -r '.access_token // empty')
+          if [ -z "$new" ]; then echo "refresh failed: $(echo "$res" | jq -c '.error // .')"; exit 1; fi
+          echo "::add-mask::$new"
+          echo "token refreshed, valid for $(( $(echo "$res" | jq -r .expires_in) / 86400 )) more days"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GH_PAT secret is missing, so the refreshed token could not be saved. Add GH_PAT (fine-grained, Secrets: read and write on this repo)."
+            exit 1
+          fi
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$new"
+
+  publish:
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.post_id != ''
+    needs: refresh-token
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish to Instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          POST_ID: ${{ inputs.post_id }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 channel/instagram.py
+      - name: Record it
+        run: |
+          git config user.name "mywebbot-channel"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add channel/published.json
+          git diff --cached --quiet || (git commit -m "channel: record Instagram post" && git push)
