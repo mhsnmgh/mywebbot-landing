@@ -58,5 +58,10 @@
     "id": "blog-bale-bot-for-online-store",
     "at": "2026-12-07T17:29:28Z",
     "telegram_message_id": 18
+  },
+  {
+    "id": "ep09-free-trial",
+    "at": "2026-12-09T01:27:00Z",
+    "telegram_message_id": 19
   }
 ]
