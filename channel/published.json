@@ -63,5 +63,10 @@
     "id": "ep09-free-trial",
     "at": "2026-12-09T01:27:00Z",
     "telegram_message_id": 19
+  },
+  {
+    "id": "ep10-edit-product",
+    "at": "2026-12-10T05:55:52Z",
+    "telegram_message_id": 20
   }
 ]
