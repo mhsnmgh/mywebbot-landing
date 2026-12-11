@@ -195,7 +195,7 @@ HEAD = """<!DOCTYPE html>
 """
 
 FOOT = """
-<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a></span></footer></div>
+<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a></span><span class="enamad"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9183177&code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9183177&Code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY' alt='نماد اعتماد الکترونیکی' style='cursor:pointer' code='ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'></a></span></footer></div>
 <script src="/assets/start.js" defer></script>
 </body>
 </html>
