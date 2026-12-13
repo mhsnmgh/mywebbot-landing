@@ -78,5 +78,10 @@
     "id": "ep12-before-after",
     "at": "2026-12-12T07:49:24Z",
     "telegram_message_id": 22
+  },
+  {
+    "id": "ep13-half-price",
+    "at": "2026-12-13T06:04:20Z",
+    "telegram_message_id": 23
   }
 ]
