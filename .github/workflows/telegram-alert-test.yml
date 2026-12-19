@@ -1,0 +1,21 @@
+name: Telegram alert test
+
+# Sends a test message to Mohsen's Telegram (secret TELEGRAM_ADMIN_CHAT) from the channel bot,
+# to check that the low-queue warning can reach him. Edit channel/alert-test.txt on main to run it.
+on:
+  push:
+    branches: [main]
+    paths: ['channel/alert-test.txt']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT }}
+        run: |
+          curl -sS --fail-with-body "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" \
+            --data-urlencode "text=✅ تست هشدار کانال: اگه این پیام رو می‌بینی، وقتی صف کانال کم بیاد همین‌جا بهت خبر می‌دم."
