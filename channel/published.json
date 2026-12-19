@@ -83,5 +83,10 @@
     "id": "ep13-half-price",
     "at": "2026-12-13T06:04:20Z",
     "telegram_message_id": 23
+  },
+  {
+    "id": "ep14-yalda-sale",
+    "at": "2026-12-19T19:15:23Z",
+    "telegram_message_id": 24
   }
 ]
