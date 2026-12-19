@@ -129,6 +129,48 @@
       "media": "episodes/13-half-price/video.mp4",
       "thumb": "episodes/13-half-price/thumb.jpg",
       "caption": "episodes/13-half-price/caption.html"
+    },
+    {
+      "id": "ep14-yalda-sale",
+      "type": "video",
+      "media": "episodes/14-yalda-sale/video.mp4",
+      "thumb": "episodes/14-yalda-sale/thumb.jpg",
+      "caption": "episodes/14-yalda-sale/caption.html"
+    },
+    {
+      "id": "ep15-shop-in-pocket",
+      "type": "video",
+      "media": "episodes/15-shop-in-pocket/video.mp4",
+      "thumb": "episodes/15-shop-in-pocket/thumb.jpg",
+      "caption": "episodes/15-shop-in-pocket/caption.html"
+    },
+    {
+      "id": "ep16-ai-gift",
+      "type": "video",
+      "media": "episodes/16-ai-gift/video.mp4",
+      "thumb": "episodes/16-ai-gift/thumb.jpg",
+      "caption": "episodes/16-ai-gift/caption.html"
+    },
+    {
+      "id": "ep17-three-mistakes",
+      "type": "video",
+      "media": "episodes/17-three-mistakes/video.mp4",
+      "thumb": "episodes/17-three-mistakes/thumb.jpg",
+      "caption": "episodes/17-three-mistakes/caption.html"
+    },
+    {
+      "id": "ep18-supplier-prices",
+      "type": "video",
+      "media": "episodes/18-supplier-prices/video.mp4",
+      "thumb": "episodes/18-supplier-prices/thumb.jpg",
+      "caption": "episodes/18-supplier-prices/caption.html"
+    },
+    {
+      "id": "ep19-still-manual",
+      "type": "video",
+      "media": "episodes/19-still-manual/video.mp4",
+      "thumb": "episodes/19-still-manual/thumb.jpg",
+      "caption": "episodes/19-still-manual/caption.html"
     }
   ]
 }
