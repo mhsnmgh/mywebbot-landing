@@ -54,6 +54,38 @@ def send(base, chat, post, buttons):
         return call(base, 'sendVideo', fields, files)
     raise SystemExit(f'unknown type {t}')
 
+LOW_QUEUE = 3  # warn when this many posts (or fewer) are left
+
+def warn_low(left):
+    """Raise the alarm before the queue runs dry: a GitHub issue (GitHub emails/app-notifies the
+    repo owner) and, if TELEGRAM_ADMIN_CHAT is set, a direct Telegram message. Never fatal."""
+    if left > LOW_QUEUE or os.environ.get('DRY_RUN') == '1':
+        return
+    msg = (f'⚠️ صف کانال تلگرام: فقط {left} پست مونده.' if left else '⚠️ صف کانال تلگرام خالی شد؛ از فردا چیزی منتشر نمی‌شه.') + \
+          '\nبه Claude بگو قسمت‌های جدید بسازه (ویدیوها خودکار ساخته نمی‌شن).'
+    print(msg)
+    tok, repo = os.environ.get('GH_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    fresh = left > 0  # when the queue is empty, only DM once (when the issue is first opened)
+    if tok and repo:
+        try:
+            api = f'https://api.github.com/repos/{repo}/issues'
+            hdr = {'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'mywebbot-channel'}
+            req = urllib.request.Request(api + '?state=open&labels=queue-low', headers=hdr)
+            if not json.load(urllib.request.urlopen(req, timeout=30)):
+                body = json.dumps({'title': f'صف کانال: {left} پست مونده', 'body': msg, 'labels': ['queue-low'],
+                                   'assignees': [repo.split('/')[0]]}).encode()
+                urllib.request.urlopen(urllib.request.Request(api, data=body, headers=hdr, method='POST'), timeout=30)
+                print('opened queue-low issue')
+                fresh = True
+        except Exception as e:
+            print('queue-low issue failed:', e, file=sys.stderr)
+    admin = os.environ.get('TELEGRAM_ADMIN_CHAT')
+    if admin and fresh and os.environ.get('TELEGRAM_BOT_TOKEN'):
+        try:
+            call(f'https://api.telegram.org/bot{os.environ["TELEGRAM_BOT_TOKEN"]}', 'sendMessage', {'chat_id': admin, 'text': msg}, {})
+        except SystemExit as e:
+            print('admin warning failed:', e, file=sys.stderr)
+
 def main():
     q = json.load(open(P('queue.json'), encoding='utf-8'))
     done = json.load(open(P('published.json'), encoding='utf-8'))
@@ -70,6 +102,7 @@ def main():
     todo = [p for p in q['posts'] if (p['id'] == want if want else p['id'] not in done_ids)]
     if not todo:
         print('queue is empty, nothing to publish')
+        warn_low(0)
         return
     post = todo[0]
     print('publishing', post['id'])
@@ -98,6 +131,7 @@ def main():
     json.dump(done, open(P('published.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     left = len([p for p in q['posts'] if p['id'] not in done_ids | {post['id']}])
     print(f'{left} post(s) left in the queue')
+    warn_low(left)
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'Published **{post["id"]}**. {left} post(s) left in the queue.\n')
 
