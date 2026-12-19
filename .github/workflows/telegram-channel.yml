@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # publish.py opens a 'queue-low' issue when few posts are left
 
 concurrency:
   group: telegram-channel
@@ -39,6 +40,8 @@ jobs:
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
           BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
           BALE_CHANNEL: ${{ secrets.BALE_CHANNEL }}
+          TELEGRAM_ADMIN_CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT }}   # optional: Mohsen's chat id for a direct warning
+          GH_TOKEN: ${{ github.token }}
           POST_ID: ${{ inputs.post_id }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 channel/publish.py
