@@ -171,6 +171,48 @@
       "media": "episodes/19-still-manual/video.mp4",
       "thumb": "episodes/19-still-manual/thumb.jpg",
       "caption": "episodes/19-still-manual/caption.html"
+    },
+    {
+      "id": "ep20-no-code",
+      "type": "video",
+      "media": "episodes/20-no-code/video.mp4",
+      "thumb": "episodes/20-no-code/thumb.jpg",
+      "caption": "episodes/20-no-code/caption.html"
+    },
+    {
+      "id": "ep21-ai-full-product",
+      "type": "video",
+      "media": "episodes/21-ai-full-product/video.mp4",
+      "thumb": "episodes/21-ai-full-product/thumb.jpg",
+      "caption": "episodes/21-ai-full-product/caption.html"
+    },
+    {
+      "id": "ep22-weekend-sale",
+      "type": "video",
+      "media": "episodes/22-weekend-sale/video.mp4",
+      "thumb": "episodes/22-weekend-sale/thumb.jpg",
+      "caption": "episodes/22-weekend-sale/caption.html"
+    },
+    {
+      "id": "ep23-heavy-photos",
+      "type": "video",
+      "media": "episodes/23-heavy-photos/video.mp4",
+      "thumb": "episodes/23-heavy-photos/thumb.jpg",
+      "caption": "episodes/23-heavy-photos/caption.html"
+    },
+    {
+      "id": "ep24-vs-employee",
+      "type": "video",
+      "media": "episodes/24-vs-employee/video.mp4",
+      "thumb": "episodes/24-vs-employee/thumb.jpg",
+      "caption": "episodes/24-vs-employee/caption.html"
+    },
+    {
+      "id": "ep25-seven-day-plan",
+      "type": "video",
+      "media": "episodes/25-seven-day-plan/video.mp4",
+      "thumb": "episodes/25-seven-day-plan/thumb.jpg",
+      "caption": "episodes/25-seven-day-plan/caption.html"
     }
   ]
 }
