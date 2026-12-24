@@ -108,5 +108,10 @@
     "id": "ep18-supplier-prices",
     "at": "2026-12-23T21:08:24Z",
     "telegram_message_id": 28
+  },
+  {
+    "id": "ep19-still-manual",
+    "at": "2026-12-24T20:49:51Z",
+    "telegram_message_id": 29
   }
 ]
