@@ -113,5 +113,10 @@
     "id": "ep19-still-manual",
     "at": "2026-12-24T20:49:51Z",
     "telegram_message_id": 29
+  },
+  {
+    "id": "ep20-no-code",
+    "at": "2026-12-25T21:10:40Z",
+    "telegram_message_id": 30
   }
 ]
