@@ -123,5 +123,10 @@
     "id": "ep21-ai-full-product",
     "at": "2026-12-26T19:39:41Z",
     "telegram_message_id": 31
+  },
+  {
+    "id": "ep22-weekend-sale",
+    "at": "2026-12-27T19:58:19Z",
+    "telegram_message_id": 32
   }
 ]
