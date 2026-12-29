@@ -128,5 +128,10 @@
     "id": "ep22-weekend-sale",
     "at": "2026-12-27T19:58:19Z",
     "telegram_message_id": 32
+  },
+  {
+    "id": "ep23-heavy-photos",
+    "at": "2026-12-29T00:17:43Z",
+    "telegram_message_id": 33
   }
 ]
