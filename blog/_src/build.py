@@ -27,6 +27,7 @@ TG = "https://t.me/mywebsiteirbot"
 BALE = "https://ble.ir/mywebbot"
 FAQ_TITLE = "سؤالات متداول"
 FEATURES_DATE = "2026-12-02"  # bump when /features/ changes
+ASSISTANT_DATE = "2026-12-30"  # bump when /wordpress-assistant/ changes
 
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
@@ -195,7 +196,7 @@ HEAD = """<!DOCTYPE html>
 """
 
 FOOT = """
-<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a><span class="sep">•</span><a href="https://cafebazaar.ir/app/ir.mywebbot.foroushyar">دانلود اپ از بازار</a><span class="sep">•</span><a href="https://myket.ir/app/ir.mywebbot.foroushyar">دانلود اپ از مایکت</a></span><span class="enamad"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9183177&code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9183177&Code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY' alt='نماد اعتماد الکترونیکی' style='cursor:pointer' onerror="this.onerror=null;this.src='https://reg2.enamad.ir/rc/outResource/dist/img/logopng/110.png'" code='ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'></a></span></footer></div>
+<div class="w"><footer><span>© مای‌وب‌بات</span><span><a href="/wordpress-assistant/">دستیار هوشمند وردپرس</a><span class="sep">•</span><a href="https://t.me/mywebbotchannel">کانال تلگرام مای‌وب‌بات</a><span class="sep">•</span><a href="https://cafebazaar.ir/app/ir.mywebbot.foroushyar">دانلود اپ از بازار</a><span class="sep">•</span><a href="https://myket.ir/app/ir.mywebbot.foroushyar">دانلود اپ از مایکت</a></span><span class="enamad"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9183177&code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9183177&Code=ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY' alt='نماد اعتماد الکترونیکی' style='cursor:pointer' onerror="this.onerror=null;this.src='https://reg2.enamad.ir/rc/outResource/dist/img/logopng/110.png'" code='ZhVq6vz5qkFrFWMpbl001oIzLCIi3flY'></a></span></footer></div>
 <script src="/assets/start.js" defer></script>
 </body>
 </html>
@@ -341,7 +342,7 @@ def build_sitemap(posts):
     today = datetime.date.today().isoformat()
     urls = [(SITE + "/", today), (SITE + "/blog/", max([p["date"] for p in posts] or [today]))]
     urls += [(f"{SITE}/blog/{p['slug']}/", p["date"]) for p in posts]
-    urls.insert(1, (SITE + "/features/", FEATURES_DATE))
+    urls[1:1] = [(SITE + "/wordpress-assistant/", ASSISTANT_DATE), (SITE + "/features/", FEATURES_DATE)]
     sm = ROOT / "sitemap.xml"
     old = sm.read_text(encoding="utf-8") if sm.exists() else ""
     home = re.search(r"<loc>https://mywebbot.ir/</loc><lastmod>([\d-]+)</lastmod>", old)
